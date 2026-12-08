@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "type_fa26",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "5178", "--directory", "/Users/geyang/Documents/type_fa26"],
+      "port": 5178
+    },
+    {
+      "name": "proj_3",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "5179", "--directory", "/Users/geyang/Documents/web_art_fa26/proj_3"],
+      "port": 5179
+    }
+  ]
+}

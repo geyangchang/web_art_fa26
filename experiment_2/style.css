@@ -1,0 +1,34 @@
+/* center the calendar on the page */
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #efe6d8;
+}
+
+/* the calendar with empty holes is the bottom layer */
+#calendar {
+  position: relative;
+  width: 757px;
+  height: 851px;
+  background-image: url("assets/calendar-back.png");
+  overflow: hidden; /* stickers disappear when they fall past the bottom */
+}
+
+/* each sticker is a small window onto the calendar WITH numbers */
+.sticker {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  background-image: url("assets/calendar-front.png");
+  cursor: pointer;
+  transition: transform 1s ease-in; /* ease-in = starts slow, falls faster */
+}
+
+/* when clicked: trim it to a circle and slide it down off the calendar */
+.fall {
+  clip-path: circle(41px);
+  transform: translateY(900px);
+}

@@ -1,0 +1,256 @@
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: #b3b3b3;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 13px;
+}
+
+* {
+  cursor: url("assets/cursor.svg") 8 8, auto;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.middle {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.label {
+  margin: 0;
+  padding: 4px 12px;
+  background: white;
+  white-space: nowrap;
+}
+
+/* kept items can't be clicked again */
+.item.collected {
+  pointer-events: none;
+}
+
+/* ---------- the room ---------- */
+
+/* layers, top to bottom: inventory (6), memory card (5), open exit (4),
+   title and hint (3), the room with its items (1), locked exit */
+#game {
+  position: absolute;
+  z-index: 1; 
+  pointer-events: none; 
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  background-size: 100% 100%;
+}
+
+#title-card {
+  top: 14px;
+  z-index: 3;
+  transition: opacity 1s;
+}
+
+.fade {
+  opacity: 0;
+}
+
+/* ---------- items ---------- */
+
+.item {
+  position: absolute;
+  z-index: 1;
+  pointer-events: auto; 
+}
+
+/* the item's name, shown on hover */
+.item .label {
+  position: absolute;
+  top: -30px; 
+  left: 50%;
+  translate: -50% 0; 
+  display: none;
+}
+
+.item:hover .label {
+  display: block;
+}
+
+.pic {
+  position: absolute;
+  inset: 0;
+}
+
+/* a white glow that follows the item's outline */
+.item:hover .pic {
+  filter: drop-shadow(0 0 6px white) drop-shadow(0 0 14px rgba(255, 255, 255, 0.7));
+}
+
+/* items with labelBelow */
+.label-below .label {
+  top: 100%;
+  margin-top: 6px;
+}
+
+/* ---------- inventory ---------- */
+
+#slots {
+  position: absolute;
+  z-index: 6;
+  top: 18px;
+  right: 18px;
+  display: flex;
+  gap: 10px;
+  padding: 8px 10px;
+}
+
+/* an empty slot */
+.slot {
+  width: 22px;
+  height: 22px;
+  border: 1px dashed white;
+  rotate: -4deg;
+}
+
+/* a slot with a kept item in it */
+.filled {
+  border-color: transparent;
+}
+
+/* ---------- memory card ---------- */
+
+#popup {
+  position: fixed;
+  z-index: 5;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  padding: 4px 20px 14px;
+  text-align: center;
+}
+
+#popup-memory {
+  text-align: center;
+}
+
+/* the "keep" / "close" button */
+#keep {
+  padding: 3px 8px;
+  background: white;
+}
+
+/* ---------- exits ---------- */
+
+#exit {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#exit.bottom { left: 0; right: 0; bottom: 0; height: 70px; }
+#exit.right  { right: 0; top: 0; bottom: 0; width: 70px; }
+#exit.left   { left: 0; top: 0; bottom: 0; width: 70px; }
+
+#exit-label {
+  display: none;
+}
+
+#exit.open { z-index: 4; }
+#exit.open #exit-label { display: block; }
+#exit.open.bottom { background: linear-gradient(to top, white, transparent); }
+#exit.open.right  { background: linear-gradient(to left, white, transparent); }
+#exit.open.left   { background: linear-gradient(to right, white, transparent); }
+
+/* "something's still here." */
+#nudge {
+  z-index: 3;
+  bottom: 90px;
+}
+
+/* ---------- kitchen window ---------- */
+
+#window {
+  position: absolute;
+  pointer-events: auto; 
+  left: 63.65%;
+  top: 21.79%;
+  width: 19.45%;
+  height: 28.69%;
+  background: url(assets/window.png) center / 100% 100% no-repeat;
+}
+
+/* once the kitchen is cleared */
+#window.ready:hover {
+  filter: drop-shadow(0 0 6px white) drop-shadow(0 0 14px rgba(255, 255, 255, 0.7));
+}
+
+/* the label under the window */
+#window-label {
+  position: absolute;
+  left: 73.375%;
+  top: calc(50.48% + 12px);
+  translate: -50% 0;
+  display: none;
+}
+
+#window:hover + #window-label {
+  display: block;
+}
+
+/* ---------- finale ---------- */
+
+#floats {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.float {
+  position: absolute;
+  top: 100%;
+  width: 120px;
+  height: 120px;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  animation: float 12s linear forwards;
+}
+
+@keyframes float {
+  to { translate: 0 calc(-100vh - 100%); }
+}
+
+/* "again?" and credits */
+#again,
+#credits {
+  opacity: 0;
+  animation: appear 1s forwards;
+}
+
+@keyframes appear {
+  to { opacity: 1; }
+}
+
+#again {
+  z-index: 3;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#credits {
+  position: absolute;
+  z-index: 3;
+  right: 16px;
+  bottom: 16px;
+  width: 120px;
+  margin: 0;
+  padding: 20px 10px;
+  text-align: center;
+  font-size: 11px;
+  background: white;
+}

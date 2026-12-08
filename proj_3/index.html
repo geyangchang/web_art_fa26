@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>do u want ice cream?</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- the room -->
+    <div id="game">
+      <div id="items"></div>
+
+      <!-- kitchen -->
+      <div id="kitchen">
+        <div id="window"></div>
+        <p id="window-label" class="label">the window</p>
+      </div>
+    </div>
+
+    <!-- pinned to the edges -->
+    <p id="title-card" class="label middle"></p>
+    <div id="slots"></div> <!-- inventory -->
+    <div id="exit"><span id="exit-label"></span></div>
+    <p id="nudge" class="label middle hidden">something's still here.</p>
+
+    <!-- finale float up -->
+    <div id="floats"></div>
+
+    <!-- finale -->
+    <div id="ending" class="hidden">
+      <a id="again" class="label middle">again?</a>
+      <p id="credits">
+        inspired by "ict" by oklou, from <em>choke enough</em> (2025)<br /><br />
+        ivy chang, 2026
+      </p>
+    </div>
+
+    <!-- memory card -->
+    <div id="popup" class="hidden">
+      <p id="popup-memory"></p>
+      <a id="keep">keep</a>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
